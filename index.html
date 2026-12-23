@@ -405,6 +405,68 @@ body{padding-bottom:76px}
 @media (prefers-reduced-motion:reduce){.orbit-item{animation:none}.orbit-ic::after{animation:none}.orbit-item:hover .orbit-ic{animation:none}}
 
 @supports not (transform:translate(calc(cos(0deg)*1px),0px)){.orbit-item{animation:none;transform:none}.orbit-item:nth-child(1){left:50.0%;top:0.7%}.orbit-item:nth-child(2){left:92.6%;top:19.3%}.orbit-item:nth-child(3){left:103.1%;top:61.0%}.orbit-item:nth-child(4){left:73.6%;top:94.4%}.orbit-item:nth-child(5){left:26.4%;top:94.4%}.orbit-item:nth-child(6){left:-3.1%;top:61.0%}.orbit-item:nth-child(7){left:7.4%;top:19.3%}}
+
+/* Colorful backgrounds (user request 2026-12-23) */
+body{background:linear-gradient(180deg,#e0f2fe 0%,#fae8ff 30%,#fff7ed 55%,#dcfce7 80%,#e0e7ff 100%)}
+#progress{background:linear-gradient(90deg,#f43f5e,#f59e0b,#22c55e,#0ea5e9,#8b5cf6)}
+::selection{background:#ec4899;color:#fff}
+header{background:linear-gradient(90deg,rgba(219,234,254,.94),rgba(250,232,255,.94),rgba(255,237,213,.94));border-bottom:2px solid #f9a8d4}
+.nav nav a:hover{background:linear-gradient(90deg,#dbeafe,#fae8ff);color:#7c3aed}
+.btn{background:linear-gradient(120deg,#0047e0,#7c3aed 60%,#db2777);border-color:transparent;box-shadow:0 14px 28px -12px rgba(124,58,237,.65)}
+.btn:hover{background:linear-gradient(120deg,#0038b4,#6d28d9 60%,#be185d)}
+.btn.ghost{background:rgba(255,255,255,.75);border-color:#c4b5fd;color:var(--navy)}
+.btn.ghost:hover{background:linear-gradient(90deg,#e0e7ff,#fae8ff)}
+.btn.yellow{background:linear-gradient(120deg,#fde047,#f59e0b);border-color:transparent;color:#451a03}
+.btn.navy{background:linear-gradient(120deg,#071c5c,#4c1d95)}
+.hero{background:radial-gradient(560px 360px at 8% 6%,rgba(56,189,248,.45),transparent 65%),radial-gradient(520px 380px at 92% 12%,rgba(244,114,182,.42),transparent 65%),radial-gradient(460px 340px at 55% 105%,rgba(250,204,21,.40),transparent 65%),linear-gradient(135deg,#bae6fd 0%,#c7d2fe 34%,#f5d0fe 66%,#fecdd3 100%)}
+.hero h1 .hl{background:linear-gradient(92deg,#0047e0,#9333ea,#e11d48);-webkit-background-clip:text;background-clip:text;color:transparent}
+.typed-line{color:#7c3aed}
+.caret{background:#db2777}
+.photo-zone::before{background:radial-gradient(closest-side,rgba(168,85,247,.38),rgba(236,72,153,.18),transparent)}
+.oval{border-color:#fff;box-shadow:0 34px 70px -24px rgba(147,51,234,.55)}
+.yellow-pill{background:linear-gradient(90deg,#fde047,#fbbf24,#fb923c);color:#451a03}
+.stats{border-top-color:rgba(147,51,234,.35)}
+.ticker{background:linear-gradient(90deg,#071c5c,#4c1d95 45%,#9d174d 80%,#7c2d12);border-top-color:#f472b6;border-bottom-color:#facc15}
+section{position:relative}
+#education{background:radial-gradient(520px 320px at 95% 0%,rgba(251,146,60,.35),transparent 65%),linear-gradient(160deg,#fff7ed,#fef9c3 48%,#dcfce7)}
+.split{background:linear-gradient(135deg,#fef3c7,#fce7f3 55%,#dbeafe)}
+.split-head{background:linear-gradient(120deg,#071c5c,#6d28d9)}
+.split-right{background:linear-gradient(160deg,#0a256e,#4c1d95 70%,#831843)}
+.info-cell:nth-child(odd){background:linear-gradient(135deg,#dbeafe,#e0e7ff)}
+.info-cell:nth-child(even){background:linear-gradient(135deg,#fce7f3,#fef3c7)}
+#study{background:radial-gradient(520px 320px at 5% 0%,rgba(45,212,191,.35),transparent 65%),linear-gradient(160deg,#ecfdf5,#ccfbf1 45%,#e0f2fe)}
+.tabs{background:rgba(255,255,255,.72);box-shadow:0 12px 28px -16px rgba(124,58,237,.5)}
+.tabs button[aria-selected="true"]{background:linear-gradient(120deg,#0047e0,#9333ea,#db2777);color:#fff}
+.card:not(.yellow):not(.navy):nth-child(6n+1){background:linear-gradient(150deg,#dbeafe,#e0e7ff)}
+.card:not(.yellow):not(.navy):nth-child(6n+2){background:linear-gradient(150deg,#fce7f3,#fae8ff)}
+.card:not(.yellow):not(.navy):nth-child(6n+3){background:linear-gradient(150deg,#dcfce7,#ccfbf1)}
+.card:not(.yellow):not(.navy):nth-child(6n+4){background:linear-gradient(150deg,#fef9c3,#ffedd5)}
+.card:not(.yellow):not(.navy):nth-child(6n+5){background:linear-gradient(150deg,#e0e7ff,#fae8ff)}
+.card:not(.yellow):not(.navy):nth-child(6n+6){background:linear-gradient(150deg,#ffe4e6,#fef3c7)}
+.card.yellow{background:linear-gradient(150deg,#fde047,#fbbf24,#fb923c)}
+.card.navy{background:linear-gradient(150deg,#071c5c,#4c1d95 70%,#831843)}
+.alt{background:radial-gradient(540px 340px at 92% 4%,rgba(232,121,249,.32),transparent 65%),linear-gradient(160deg,#fdf2f8,#fae8ff 50%,#e0e7ff)}
+.white-card{background:linear-gradient(155deg,#ffffff,#eef2ff 60%,#fdf4ff)}
+.dark{background:radial-gradient(700px 420px at 85% 0%,rgba(217,70,239,.38),transparent 65%),radial-gradient(560px 380px at 5% 100%,rgba(14,165,233,.35),transparent 65%),linear-gradient(150deg,#0f172a,#312e81 55%,#701a75)}
+#projects{background:radial-gradient(540px 340px at 8% 0%,rgba(129,140,248,.38),transparent 65%),linear-gradient(160deg,#eef2ff,#e0e7ff 45%,#fae8ff)}
+.proj-thumb{background:radial-gradient(420px 220px at 18% 8%,rgba(56,189,248,.65),transparent 65%),radial-gradient(360px 200px at 92% 95%,rgba(244,114,182,.65),transparent 65%),linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#be185d)}
+.proj-thumb.t2{background:radial-gradient(360px 200px at 88% 0%,rgba(45,212,191,.6),transparent 65%),linear-gradient(135deg,#065f46,#0e7490 60%,#1e40af)}
+.proj-thumb.t3{background:radial-gradient(360px 200px at 8% 100%,rgba(250,204,21,.6),transparent 65%),linear-gradient(135deg,#9a3412,#be123c 60%,#581c87)}
+#courses{background:radial-gradient(520px 320px at 95% 6%,rgba(74,222,128,.32),transparent 65%),linear-gradient(160deg,#f0fdf4,#fef9c3 52%,#ffedd5)}
+.side-card{background:linear-gradient(150deg,#fde047,#fbbf24,#fb7185)}
+.side-card.navy{background:linear-gradient(150deg,#071c5c,#6d28d9 65%,#9d174d)}
+#journey{background:radial-gradient(540px 340px at 6% 0%,rgba(251,113,133,.34),transparent 65%),linear-gradient(160deg,#fff1f2,#fef3c7 48%,#e0f2fe)}
+.jcard:nth-child(4n+1){background:linear-gradient(155deg,#ffffff,#dbeafe)}
+.jcard:nth-child(4n+2){background:linear-gradient(155deg,#ffffff,#fce7f3)}
+.jcard:nth-child(4n+3){background:linear-gradient(155deg,#ffffff,#dcfce7)}
+.jcard:nth-child(4n+4){background:linear-gradient(155deg,#ffffff,#fef3c7)}
+#faq{background:radial-gradient(520px 320px at 94% 0%,rgba(34,211,238,.32),transparent 65%),linear-gradient(160deg,#ecfeff,#e0e7ff 52%,#fdf4ff)}
+.faq{border-top-color:#c4b5fd}
+.faq-item{border-bottom-color:#c4b5fd}
+.faq-q .pm{background:linear-gradient(135deg,#dbeafe,#fae8ff)}
+.final{background:radial-gradient(720px 400px at 50% -10%,rgba(217,70,239,.5),transparent 70%),radial-gradient(560px 360px at 8% 110%,rgba(14,165,233,.42),transparent 65%),radial-gradient(520px 340px at 94% 110%,rgba(245,158,11,.38),transparent 65%),linear-gradient(155deg,#071c5c,#4c1d95 55%,#831843)}
+footer{background:linear-gradient(90deg,#fff7ed,#fdf2f8 45%,#e0e7ff);border-top:2px solid #f9a8d4}
+.foot nav a:hover{background:linear-gradient(90deg,#dbeafe,#fae8ff);color:#7c3aed}
 </style>
 </head>
 <body>
@@ -429,7 +491,6 @@ body{padding-bottom:76px}
 <p class="typed-line" aria-label="ইতিহাস বিভাগের শিক্ষার্থী, অনার্স ২য় বর্ষ, পূর্বধলা নেত্রকোনা"><span id="typed" aria-hidden="true">ইতিহাস বিভাগের শিক্ষার্থী</span><span class="caret" aria-hidden="true"></span></p>
 <p class="lead">আমি <b>জাকিরুল ইসলাম সাদ্দাম</b>, <b>কৃষ্ণপুর হাজী আলী আকবর কলেজের</b> <b>ইতিহাস বিভাগে</b> অনার্স ২য় বর্ষের শিক্ষার্থী। এটা আমার ব্যক্তিগত পোর্টফোলিও — আমার শিক্ষা, পড়াশোনার যাত্রা আর আগামীর কাজের ঠিকানা।</p>
 <div class="cta-row">
-<a class="btn" href="https://facebook.com/61595275921172" target="_blank" rel="noopener">Facebook-এ যোগাযোগ করুন</a>
 <a class="btn ghost" href="#education">আমার শিক্ষা দেখুন</a>
 </div>
 <p class="more">আমার সম্পর্কে আরও জানতে চান? <a href="#about">পরিচিতি দেখুন</a></p>
