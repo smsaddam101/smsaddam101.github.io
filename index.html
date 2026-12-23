@@ -275,6 +275,87 @@ html{scroll-behavior:auto}
 .mtrack,.ticker-track,.caret,.chip-float,.yellow-pill,.chat.play .bubble{animation:none}
 .reveal{opacity:1;transform:none;transition:none}
 }
+
+/* Android / mobile polish: same design, fitted to phone screens */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+@media (max-width:768px){
+.wrap{padding:0 18px}
+.nav{height:68px;gap:12px}
+.nav nav{top:68px;padding:12px 18px 18px}
+.mark{width:42px;height:42px;border-radius:12px}
+.hero{padding:40px 0 0}
+.hero-grid{gap:44px}
+.hero h1{font-size:35px;line-height:1.35}
+.typed-line{font-size:20px;min-height:1.7em}
+.hero .lead{font-size:16.5px;margin:20px 0 26px}
+.cta-row{gap:11px}
+.btn{font-size:16px;padding:13px 24px;min-height:50px}
+.photo-zone{width:min(330px,88%)}
+.oval{border-width:5px}
+.chip-float{font-size:12.5px;padding:6px 12px}
+.cf1{top:3%;right:-2%}.cf2{top:33%;left:-4%}.cf3{top:56%;right:-4%}.cf4{bottom:18%;left:-2%}
+.yellow-pill{width:calc(100% - 8px);font-size:14.5px;padding:12px 16px;margin-top:-22px}
+.stats{margin-top:48px;padding:28px 0 38px}
+.stat .v{font-size:26px}
+.stat p{font-size:14px}
+.ticker{padding:13px 0}
+.ticker-track{animation-duration:16s}
+.ticker-group span{font-size:17px;padding:0 18px}
+section{padding:58px 0}
+h2{font-size:31px;line-height:1.35}
+.sub{font-size:16.5px}
+.split{border-radius:28px}
+.split-head{margin:0;border-radius:0;padding:22px 20px;font-size:18.5px}
+.split-list{padding:8px 20px 0}
+.split-list li{font-size:17.5px;padding:17px 0;gap:14px}
+.split-list .ic{width:42px;height:42px;border-radius:12px}
+.split-right{padding:34px 20px 30px}
+.info-card{padding:16px;border-radius:22px}
+.info-cell{padding:15px 16px}
+.split-right p{font-size:16.5px;margin:26px 0 24px}
+.mtrack span{font-size:25px;margin-right:38px}
+.tabs{display:flex;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;padding:11px 18px;font-size:15px;white-space:nowrap}
+.card{padding:30px 24px 26px;border-radius:26px}
+.card h3{font-size:24px}
+.card p{font-size:16px}
+.compare{gap:36px;margin-top:40px}
+.row{padding:21px 0}
+.row b{font-size:17.5px}
+.row p{font-size:16px}
+.white-card{padding:30px 24px;border-radius:26px}
+.dark-grid{gap:44px}
+.contact-rows .cr{flex-direction:column;align-items:flex-start;gap:6px;padding:19px 0}
+.cr .r{text-align:left}
+.phone{width:min(320px,94%);border-radius:44px;padding:11px}
+.phone-screen{border-radius:34px;min-height:0}
+.chat{padding:18px 14px}
+.bubble{font-size:15px;max-width:92%}
+.proj-main{gap:30px;margin-top:42px}
+.proj-grid{gap:38px;margin-top:48px}
+.proj-main h3,.proj h3{font-size:24px}
+.study-grid{gap:38px;margin-top:40px}
+.side-card{padding:30px 24px;border-radius:26px}
+.side-card h3{font-size:25px}
+.journey-left .big{font-size:46px}
+.jcard{padding:27px 24px;border-radius:24px}
+.faq-q{font-size:18px;padding:21px 2px}
+.final{padding:72px 0}
+.final .contact-line{line-height:1.9}
+footer{padding-top:42px}
+.foot{gap:22px}
+.fb-float{right:14px;padding:12px 18px;font-size:14.5px;min-height:50px}
+body{padding-bottom:76px}
+}
+@media (max-width:380px){
+.hero h1{font-size:31px}
+.typed-line{font-size:18px}
+.brand b{font-size:15px}
+.stats{grid-template-columns:1fr 1fr;gap:22px 14px}
+.chip-float{font-size:11.5px;padding:5px 10px}
+}
 </style>
 </head>
 <body>
