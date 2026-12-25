@@ -31,6 +31,9 @@ small{opacity:.85}a{color:#fde68a}
 <script>
 const DEPTS=[["history","ইতিহাস বিভাগ"],["bangla","বাংলা বিভাগ"],["english","ইংরেজি বিভাগ"],["polsci","রাষ্ট্রবিজ্ঞান বিভাগ"],["economics","অর্থনীতি বিভাগ"],["job","চাকরির পড়া"]];
 let DATA={},Q={pool:[]},user=JSON.parse(localStorage.getItem('bw_user')||'null'),cur='history';
+const SB_URL='https://vanqfwmmwxhhhzgxsvmf.supabase.co';
+const SB_KEY='sb_publishable_CJW-lWxhTQSlYtZVtOLRBA_J2iANCtn';
+function sbInsert(table,row){try{fetch(SB_URL+'/rest/v1/'+table,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)}).catch(()=>{})}catch(e){}}
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function load(){for(const[d]of DEPTS){try{DATA[d]=await(await fetch('data/'+d+'.json')).json()}catch(e){DATA[d]={dept:d,books:[]}}}
 try{Q=await(await fetch('data/questions.json')).json()}catch(e){}
@@ -47,7 +50,7 @@ function login(){const name=$('#nm').value.trim(),mobile=$('#mb').value.trim();
 if(name.length<2||mobile.replace(/\D/g,'').length<11)return alert('সঠিক নাম ও ১১ ডিজিটের মোবাইল নম্বর দিন');
 user={name,mobile};localStorage.setItem('bw_user',JSON.stringify(user));
 let v=JSON.parse(localStorage.getItem('bw_visitors')||'[]');if(!v.find(x=>x.mobile===mobile))v.push({...user,at:new Date().toISOString()});
-localStorage.setItem('bw_visitors',JSON.stringify(v));renderNav();showDept(cur)}
+localStorage.setItem('bw_visitors',JSON.stringify(v));sbInsert('visitors',{name,mobile});renderNav();showDept(cur)}
 function booksOf(d){return (DATA[d]&&DATA[d].books)||[]}
 function showDept(d){cur=d;renderNav();const bs=booksOf(d);
 $('#app').innerHTML=`<div class="card"><h2>${esc(DATA[d]?.dept||d)}</h2>
@@ -93,6 +96,7 @@ const pct=Math.round(score/qs.length*100);
 let at=JSON.parse(localStorage.getItem('bw_attempts')||'[]');
 at.push({name:user.name,mobile:user.mobile,title:title||'সব বই মিলিয়ে',score,total:qs.length,pct,at:new Date().toISOString()});
 localStorage.setItem('bw_attempts',JSON.stringify(at));
+sbInsert('exam_attempts',{name:user.name,mobile:user.mobile,exam_title:title||'সব বই মিলিয়ে',score,total:qs.length,percent:pct});
 $('#app').innerHTML=`<div class="card"><h2>ফলাফল: ${score} / ${qs.length} (${pct}%)</h2>
 <p>সঠিক ${score}টি • ভুল ${qs.length-score}টি</p>
 ${qs.map((q,i)=>`<div class="card"><b>${i+1}. ${esc(q.question)}</b>
@@ -104,7 +108,7 @@ const at=JSON.parse(localStorage.getItem('bw_attempts')||'[]').filter(a=>a.mobil
 $('#app').innerHTML=`<div class="card"><h2>আমার ফলাফল</h2>${at.length?`<table><tr><th>পরীক্ষা</th><th>নম্বর</th><th>%</th><th>তারিখ</th></tr>
 ${at.reverse().map(a=>`<tr><td>${esc(a.title)}</td><td>${a.score}/${a.total}</td><td>${a.pct}%</td><td>${new Date(a.at).toLocaleString('bn-BD')}</td></tr>`).join('')}</table>`:'<p>এখনো পরীক্ষা দেননি।</p>'}</div>`}
 function showAdmin(){if(!user)return showLogin();
-$('#app').innerHTML=`<div class="card"><h2>অ্যাডমিন</h2><p>এই পাবলিক ওয়েবসাইটে সব ভিজিটরের নাম-নম্বর ও ফলাফল এক জায়গায় দেখতে ফ্রি ডাটাবেস (Supabase) যুক্ত করতে হবে। সেটি যুক্ত না হওয়া পর্যন্ত এই ডিভাইসে লগইন ও পরীক্ষার রেকর্ড নিচে দেখা যাচ্ছে।</p>
+$('#app').innerHTML=`<div class="card"><h2>অ্যাডমিন</h2><p>✅ এখন সবার লগইন (নাম-নম্বর) ও পরীক্ষার ফলাফল কেন্দ্রীয় ডাটাবেসে (Supabase) জমা হচ্ছে। সব রেকর্ড এক জায়গায় দেখতে Supabase ড্যাশবোর্ডে যান: <a href="https://supabase.com/dashboard/project/vanqfwmmwxhhhzgxsvmf" target="_blank" rel="noopener">supabase.com/dashboard</a> — সেখানে <b>Table Editor</b>-এ <b>visitors</b> টেবিলে কে কে ঢুকেছে আর <b>exam_attempts</b> টেবিলে কার কত নম্বর, সব দেখা যাবে। এই ডিভাইসের রেকর্ডও নিচে দেখা যাচ্ছে।</p>
 <h3>এই ডিভাইসে যারা ঢুকেছেন</h3><table><tr><th>নাম</th><th>নম্বর</th></tr>
 ${JSON.parse(localStorage.getItem('bw_visitors')||'[]').map(v=>`<tr><td>${esc(v.name)}</td><td>${esc(v.mobile)}</td></tr>`).join('')}</table>
 <h3>এই ডিভাইসের ফলাফল</h3><table><tr><th>নাম</th><th>পরীক্ষা</th><th>নম্বর</th></tr>
